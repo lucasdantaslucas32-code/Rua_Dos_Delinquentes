@@ -2,6 +2,8 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#10131a"><title>Rua dos Delinquentes</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8197338159536499"
+     crossorigin="anonymous"></script>
 <style>
 :root{--bg:#10131a;--fg:#f4f1ea;color-scheme:dark;--u:clamp(2.2px,1vh,4.2px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 @supports(height:100dvh){:root{--u:clamp(2.2px,1dvh,4.2px)}}
@@ -174,22 +176,23 @@ body.menuopen .adMission,body.pvmode .adMission{display:none!important}
 /* ============================================================
    ANÚNCIOS (Google AdSense) — CONFIGURAÇÃO ÚNICA
    ------------------------------------------------------------
-   Para ATIVAR (quando a conta do AdSense estiver aprovada):
-     1. Cole em "client" o ID de editor, ex.: 'ca-pub-1234567890123456'
-     2. Cole em "slots" o ID de cada bloco de anúncio (Display)
-        criado no painel do AdSense. Pode colar só o "title":
-        os outros espaços reaproveitam o mesmo bloco.
-     3. Publique também o arquivo ads.txt na raiz do site
-        (o AdSense mostra a linha pronta no painel).
-   Enquanto estiver vazio, NENHUM anúncio aparece, nada é
-   carregado da rede e o layout do jogo fica igual.
+   O "client" do Lucas já está preenchido e o script oficial
+   do AdSense já carrega no <head> (Auto ads, conforme o
+   painel dele). Para os banners destes espaços aparecerem,
+   ainda falta colar em "slots" o ID de um bloco de anúncio
+   Display criado no painel do AdSense. Pode colar só o
+   "title": os outros espaços reaproveitam o mesmo bloco.
+   Publique também o arquivo ads.txt na raiz do site
+   publicado (o AdSense mostra a linha pronta no painel).
+   Enquanto "slots" estiver vazio, nenhum banner destes
+   espaços aparece e o layout do jogo fica igual.
    Frequência leve de propósito: no máximo 1 anúncio a cada
    "minIntervalMin" minutos, só no menu inicial, na pausa e
    ao concluir missão — nunca durante a jogabilidade nem
    sobre os botões de direção, pedais ou ações.
    ============================================================ */
 window.RDD_ADS={
- client:'',                        // <- ca-pub-... do Lucas
+ client:'ca-pub-8197338159536499', // <- ID de editor do Lucas
  slots:{title:'',pause:'',mission:''}, // <- IDs dos blocos Display
  minIntervalMin:4,                 // intervalo mínimo entre anúncios
  maxPerSession:8                   // teto de anúncios por sessão
@@ -198,7 +201,7 @@ window.RDD_ADS={
 function slotId(n){return String(A.slots[n]||A.slots.title||'').trim()}
 function ready(n){return /^ca-pub-\d{10,}$/.test(String(A.client).trim())&&/^\d{6,}$/.test(slotId(n))}
 function allowed(n){return ready(n)&&count<A.maxPerSession&&(Date.now()-last>=A.minIntervalMin*60000)}
-function load(){if(loaded)return;loaded=true;var sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(String(A.client).trim());document.head.appendChild(sc)}
+function load(){if(loaded||document.querySelector('script[src*="adsbygoogle.js"]')){loaded=true;return}loaded=true;var sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(String(A.client).trim());document.head.appendChild(sc)}
 function make(n){var wrap=document.createElement('div');wrap.className='adSlot';wrap.setAttribute('aria-label','Publicidade');
  var lab=document.createElement('div');lab.className='adLab';lab.textContent='Publicidade';wrap.appendChild(lab);
  var ins=document.createElement('ins');ins.className='adsbygoogle';ins.style.cssText='display:inline-block;width:320px;height:50px;max-width:100%';
